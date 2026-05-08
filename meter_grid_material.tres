@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cyd3sv10nkpdm"]
+
+[ext_resource type="Texture2D" uid="uid://p7ejacqf1w02" path="res://MeterGrid.png" id="1_0bsd3"]
+
+[resource]
+albedo_color = Color(0.47399443, 0.47399443, 0.47399443, 1)
+albedo_texture = ExtResource("1_0bsd3")
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true

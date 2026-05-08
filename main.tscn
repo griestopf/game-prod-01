@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://bwop3appgkbyp"]
+
+[ext_resource type="PackedScene" uid="uid://c5hm46c8dffbp" path="res://HausMitSchornstein.blend" id="1_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://cbbfy3jhegxkw" path="res://Haus.glb" id="2_h2yge"]
+[ext_resource type="Material" uid="uid://cyd3sv10nkpdm" path="res://meter_grid_material.tres" id="3_1bvp3"]
+[ext_resource type="Script" uid="uid://bnyltughnxym0" path="res://player.gd" id="4_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dld85tb1njmie" path="res://Horst_Animated.blend" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://dts4fan7u25f0" path="res://Horst_04_Rigified.blend" id="6_7mycd"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1bvp3"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_lquwl"]
+sky_material = SubResource("ProceduralSkyMaterial_1bvp3")
+
+[sub_resource type="Environment" id="Environment_7mycd"]
+background_mode = 2
+sky = SubResource("Sky_lquwl")
+tonemap_mode = 2
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7mycd"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_272bh"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_7mycd"]
+animation = &"Walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_272bh"]
+animation = &"Walk"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5vw27"]
+animation = &"LeftStafe"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_kek77"]
+animation = &"RightStrafe"
+play_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4c57u"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_efxa6"]
+animation = &"RightStrafe"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dg77c"]
+animation = &"LeftStafe"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_4c57u"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_7mycd")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_272bh")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_5vw27")
+blend_point_2/pos = Vector2(-1, -0.2)
+blend_point_3/node = SubResource("AnimationNodeAnimation_kek77")
+blend_point_3/pos = Vector2(1, -0.2)
+blend_point_4/node = SubResource("AnimationNodeAnimation_4c57u")
+blend_point_4/pos = Vector2(0, 0)
+blend_point_5/node = SubResource("AnimationNodeAnimation_efxa6")
+blend_point_5/pos = Vector2(-1, 0)
+blend_point_6/node = SubResource("AnimationNodeAnimation_dg77c")
+blend_point_6/pos = Vector2(1, 0)
+sync = true
+
+[node name="main" type="Node3D" unique_id=1056498587]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1667120342]
+environment = SubResource("Environment_7mycd")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=134942538]
+transform = Transform3D(-0.85674447, -0.44664493, 0.25787053, 2.7805946e-08, 0.49999994, 0.86602545, -0.5157411, 0.7419625, -0.42837223, 0, 0, 0)
+shadow_enabled = true
+
+[node name="HausMitSchornstein" parent="." unique_id=1339173941 instance=ExtResource("1_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4229631, 0, 2.2555761)
+
+[node name="Haus" parent="." unique_id=1819759114 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8036284, 0, -0.6002016)
+
+[node name="Boden" type="CSGBox3D" parent="." unique_id=217172103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0017381907, -0.21437824, 0.029716492)
+use_collision = true
+size = Vector3(20, 0.5, 20)
+material = ExtResource("3_1bvp3")
+
+[node name="Wand" type="CSGBox3D" parent="." unique_id=1464075290]
+transform = Transform3D(0.9999937, -0.0035604641, 0, 0.0035604641, 0.9999937, 0, 0, 0, 1, -7.465407, 0.99352264, -0.5130539)
+use_collision = true
+size = Vector3(0.9711914, 1.9648438, 10.986542)
+material = ExtResource("3_1bvp3")
+
+[node name="Wand2" type="CSGBox3D" parent="." unique_id=1553381827]
+transform = Transform3D(0.9999937, -0.0035604641, 0, 0.0035604641, 0.9999937, 0, 0, 0, 1, 7.553753, 0.9932299, 0.48176575)
+use_collision = true
+size = Vector3(0.8067627, 1.9648438, 12.976181)
+material = ExtResource("3_1bvp3")
+
+[node name="Wand3" type="CSGBox3D" parent="." unique_id=169230749]
+transform = Transform3D(0.93290335, -0.3601271, 0, 0.3601271, 0.93290335, 0, 0, 0, 1, 4.7145715, -0.018459842, 5.9506207)
+use_collision = true
+size = Vector3(5.9699554, 1.9648438, 1.900322)
+material = ExtResource("3_1bvp3")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=238941196]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.0337119, 0)
+script = ExtResource("4_lquwl")
+walk_speed = 1.5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=507070561]
+shape = SubResource("CapsuleShape3D_7mycd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=398832049]
+visible = false
+mesh = SubResource("CapsuleMesh_272bh")
+
+[node name="Horst_Animated" parent="Player" unique_id=457601826 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0031673, 0)
+
+[node name="Skeleton3D" parent="Player/Horst_Animated/Armature" parent_id_path=PackedInt32Array(457601826, 1806298807) index="0" unique_id=802069416]
+bones/0/position = Vector3(6.061202, 0.22142518, -76.90689)
+bones/0/rotation = Quaternion(-0.7349813, -0.076269805, -0.024805915, 0.6733277)
+bones/1/rotation = Quaternion(0.088603824, 0.08526896, -0.04971273, 0.9911646)
+bones/2/rotation = Quaternion(0.09525558, 0.017291242, -0.008629437, 0.99526525)
+bones/3/rotation = Quaternion(0.09526865, 0.01740573, -0.009032597, 0.9952585)
+bones/4/rotation = Quaternion(0.076568864, -0.007583986, -0.006692851, 0.997013)
+bones/5/rotation = Quaternion(0.1695712, -0.019320974, 0.014391317, 0.9852235)
+bones/6/position = Vector3(1.1920929e-06, 25.291506, 0.2461182)
+bones/7/rotation = Quaternion(-0.65797997, -0.2650025, 0.5946387, -0.37847182)
+bones/8/position = Vector3(-4.347749e-06, 25.810993, -1.836691e-05)
+bones/8/rotation = Quaternion(0.25049415, 0.014259232, 0.14793329, 0.9566427)
+bones/9/rotation = Quaternion(-1.218914e-08, 0.00032848294, 6.5389475e-05, 1)
+bones/10/position = Vector3(-1.4156103e-06, 27.586836, 4.1791886e-06)
+bones/11/rotation = Quaternion(0.66290814, -0.2606028, 0.58650005, 0.3855604)
+bones/12/position = Vector3(-6.227003e-06, 25.810968, 1.1083093e-06)
+bones/12/rotation = Quaternion(0.3840105, 0.014680616, -0.05862085, 0.9213491)
+bones/13/position = Vector3(-2.7474844e-08, 21.210827, 8.01836e-07)
+bones/13/rotation = Quaternion(0.00021107687, 4.3117903e-05, -0.06992568, 0.99755216)
+bones/14/position = Vector3(-4.3120235e-07, 27.585575, -6.894861e-07)
+bones/15/rotation = Quaternion(0.101727456, 0.093853086, 0.98332053, -0.11799967)
+bones/16/rotation = Quaternion(-0.38577577, 0.086424224, -0.062478162, 0.9164084)
+bones/17/rotation = Quaternion(0.67935544, 0.08072985, 0.026481599, 0.7288743)
+bones/18/rotation = Quaternion(0.28823808, -0.019304205, 0.0057067806, 0.9573473)
+bones/20/rotation = Quaternion(-0.03646641, 0.06321035, 0.9965167, 0.04036363)
+bones/21/rotation = Quaternion(-0.06222358, -0.07848365, 0.016831325, 0.9948293)
+bones/22/rotation = Quaternion(0.45107755, -0.07646522, 0.08025554, 0.885574)
+bones/23/rotation = Quaternion(0.27063492, 0.01931448, -0.006015165, 0.9624695)
+
+[node name="AnimationTree" type="AnimationTree" parent="Player" unique_id=953906123]
+root_node = NodePath("../Horst_Animated")
+tree_root = SubResource("AnimationNodeBlendSpace2D_4c57u")
+anim_player = NodePath("../Horst_Animated/AnimationPlayer")
+parameters/blend_position = Vector2(0, 0)
+
+[node name="CameraPivot" type="Node3D" parent="Player" unique_id=1804965440]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56778705, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/CameraPivot" unique_id=1327111835]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, -0.17859113, -2.0830522)
+
+[node name="Horst_04_Rigified" parent="." unique_id=2317509 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8380053, 0.030444063, -4.219315)
+
+[node name="AnimationPlayer" parent="Horst_04_Rigified" index="1" unique_id=30994724]
+autoplay = &"HipHopDancing"
+
+[editable path="Player/Horst_Animated"]
+[editable path="Horst_04_Rigified"]
